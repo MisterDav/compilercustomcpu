@@ -1,0 +1,25 @@
+equ display_enable #7ffb
+equ display_x #7ffc
+equ display_y #7ffd
+equ display_color #7ffe
+equ segment_display #7fff
+equ counter #0100
+
+org #8000
+label main
+    lda counter
+    addi #01
+    sta counter
+
+    sta display_x
+    sta display_y
+    ldai #ff
+    sta display_color
+
+    ldai #00
+    sta display_enable
+    jmp main
+
+
+org #fffe
+bytes #90 #00

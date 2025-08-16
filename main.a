@@ -1,0 +1,44 @@
+equ io_start #7ff0
+
+
+label init
+    ldi.a #FF
+    ldi.b #F8
+    label init_loop
+
+        mov.ad
+        mov.bd
+        mov.dc
+        push.a
+        push.b
+        ldi.a #7f
+        ldi.b #f0
+        mov.ad
+        mov.bd
+        mov.cd
+        pop.a
+        pop.b
+
+        push.a
+        ldi.a #01
+        add.a
+        mov.ab
+        ldi.a #01
+        add.a
+        je init_loop_end
+        pop.a
+        jmp init_loop
+
+    label init_loop_end
+    halt
+
+
+org #FFF8
+byte %01000000
+byte %10100000
+byte %01000000
+byte %00000000
+byte %00000000
+byte %00000000
+byte %00000000
+byte %00000000
