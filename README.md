@@ -1,0 +1,1 @@
+This is an assembly compiler for a CPU I made in Logisim. This was an 8-bit CPU, 16 bits for addressing, 8-bits for data input/output. The 8-bit CPU as of now does not work due to modiifcations I made.
